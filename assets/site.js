@@ -1,6 +1,6 @@
 /*
-  Builds every page from content/site.json.
-  To change text, projects, timeline, articles or awards, edit that file (or use the admin).
+  Builds every page from the JSON files in content/ (one per section).
+  To change text, projects, timeline, articles or awards, use the admin at /admin (or edit those files).
   You should rarely need to touch this file.
 */
 
@@ -320,7 +320,9 @@ async function boot() {
   const page = document.body.dataset.page || "home";
   let data;
   try {
-    data = await (await fetch("content/site.json", { cache: "no-cache" })).json();
+    const files = ["profile", "about", "experience", "projects", "articles", "awards"];
+    const parts = await Promise.all(files.map((f) => fetch(`content/${f}.json`, { cache: "no-cache" }).then((r) => r.json())));
+    data = Object.assign({}, ...parts);
   } catch (err) {
     document.getElementById("app").innerHTML = `<p class="p-10 text-center text-body">Couldn't load content. If you opened this file directly, run it through a local server (e.g. VS Code Live Server).</p>`;
     console.error(err);
