@@ -1,0 +1,64 @@
+{
+  "profile": {
+    "name": "Bukola Owoseni",
+    "fullName": "Owoseni Shukura Bukola",
+    "greeting": "Hey there, I'm",
+    "roles": [
+      "Frontend Developer"
+    ],
+    "tagline": "Frontend developer & computer science student crafting interactive, accessible digital experiences from Lagos to the global web.",
+    "location": "Lagos, Nigeria",
+    "photo": "https://lh3.googleusercontent.com/aida-public/AB6AXuAEgVO3aH0FTEFKNpsbWYqphIL-NaF-V1gFLgq3RT30QVyhPdDMfkwXQY-OxTe2Qvwx3MJw5J_IBkZOvpaEkFhJeXJniDVj4nHxJdABPtSVq-6Ozn1zyfoJx2V4pIiYZQ8Bj4lp4ppO26Z33XWSNmvw34rU1NYy3c2Pcyy_g-47T40ubszU-CKFPQxW_V7QWSmi4rl-doQsTKTE9ZFg6jyjjEBfoU-3OuR-ZIw3sweSs06VOLeuBRbOhcP8d50NUL-JHSw",
+    "photoAlt": "Bukola Owoseni holding her NACOS Female Tech Personality of the Year award",
+    "photoCaption": "Based in Lagos, NG 📍",
+    "email": "owoseni.bukola2008@gmail.com",
+    "cv": "cv/Bukola_Owoseni_Resume.pdf",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/shukuraowoseni",
+      "github": "https://github.com/bukola2005",
+      "instagram": "https://www.instagram.com/b2ky_love"
+    }
+  },
+  "highlights": [
+    "NACOS Female Tech Personality of the Year",
+    "LASUSTECH Computer Science",
+    "Assistant Community Manager @ Ikorodu Tech Community",
+    "Built Pebble Math @ Movable Games",
+    "Hackathon builder: SpeakPay & EduCycle",
+    "JavaScript • TypeScript • React • Tailwind"
+  ],
+  "stack": [
+    {
+      "name": "React",
+      "label": "React"
+    },
+    {
+      "name": "TypeScript",
+      "label": "TS"
+    },
+    {
+      "name": "JavaScript",
+      "label": "JS"
+    },
+    {
+      "name": "Tailwind CSS",
+      "label": "TW"
+    },
+    {
+      "name": "Sass / SCSS",
+      "label": "Sass"
+    },
+    {
+      "name": "Node.js (learning)",
+      "label": "Node"
+    },
+    {
+      "name": "Git & GitHub",
+      "label": "Git"
+    },
+    {
+      "name": "Figma",
+      "label": "Fig"
+    }
+  ]
+}

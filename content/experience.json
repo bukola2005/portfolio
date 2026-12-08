@@ -1,0 +1,65 @@
+{
+  "experience": [
+    {
+      "company": "Ikorodu Tech Community",
+      "role": "Assistant Community Manager",
+      "type": "Community Leadership",
+      "start": "Nov 2026",
+      "end": "Present",
+      "current": true,
+      "location": "Ikorodu, Lagos",
+      "summary": "Driving community engagement for a growing tech community, building a themed weekly content calendar and coordinating member activity and event recaps.",
+      "bullets": [
+        "Built and run a themed weekly content calendar to keep members engaged.",
+        "Launched a dedicated onboarding flow for new members, separating introductions from the main channel to improve early engagement."
+      ]
+    },
+    {
+      "company": "Movable Games",
+      "role": "Frontend Developer Intern",
+      "type": "Internship",
+      "start": "Jan 2026",
+      "end": "Oct 2026",
+      "current": false,
+      "location": "Lagos, Nigeria",
+      "summary": "Sole frontend developer on Pebble Math, a 2D educational math game for children, independently driving product concept, visual identity, and UI implementation.",
+      "bullets": [
+        "Designed and built an interactive React game teaching addition, subtraction, and money/saving through real-world market scenarios.",
+        "Shipped the product landing page for Pebble Math."
+      ]
+    },
+    {
+      "company": "Lerion Jake Nwauda Digital Innovations",
+      "role": "Frontend Developer Intern",
+      "type": "Internship",
+      "start": "Jan 2026",
+      "end": "Oct 2026",
+      "current": false,
+      "location": "Lagos, Nigeria",
+      "summary": "Developed the frontend interface for the HoHsriERP platform, translating design mockups into pixel-accurate, accessible UI with modern CSS and JavaScript.",
+      "bullets": []
+    }
+  ],
+  "education": [
+    {
+      "school": "LASUSTECH",
+      "schoolFull": "Lagos State University of Science and Technology",
+      "degree": "B.Sc. Computer Science",
+      "period": "Expected June 2028",
+      "location": "Ikorodu, Lagos",
+      "summary": "CGPA: 4.25. Relevant coursework in Data Structures & Algorithms, Discrete Mathematics, Computer Systems, and Systems Analysis & Design.",
+      "bullets": [
+        "Member, Google Developer Student Clubs (GDSC)."
+      ]
+    },
+    {
+      "school": "NIIT",
+      "schoolFull": "National Institute of Information Technology",
+      "degree": "Technical Training Program",
+      "period": "Graduate",
+      "location": "Lagos, Nigeria",
+      "summary": "Completed the NIIT technical training program in web application development.",
+      "bullets": []
+    }
+  ]
+}
