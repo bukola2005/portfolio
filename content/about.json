@@ -1,0 +1,65 @@
+{
+  "about": {
+    "heading": "Get to know me.",
+    "paragraphs": [
+      "I am a Computer Science student at LASUSTECH and a Frontend Developer specializing in HTML, CSS, JavaScript, TypeScript and React. As a notoriously fast learner (and a bit of an overthinker), I channel my meticulous nature into building highly interactive, accessible web experiences.",
+      "Beyond just writing code, I am deeply passionate about community and continuous growth. Whether I am documenting my tech journey, breaking down complex React concepts to help my peers, or connecting with inspiring professionals at events like the Wetech Conference, I believe that technology is about making an impact across all fields."
+    ],
+    "facts": [
+      {
+        "icon": "school",
+        "title": "Academic",
+        "text": "4.25 CGPA • CS Student"
+      },
+      {
+        "icon": "palette",
+        "title": "The Real Me",
+        "text": "Anime enthusiast, gym regular, and digital artist."
+      },
+      {
+        "icon": "monitoring",
+        "title": "Side Quests",
+        "text": "Navigating the highs and lows of trading."
+      }
+    ]
+  },
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "JavaScript (ES6+)",
+        "TypeScript",
+        "HTML5",
+        "CSS3"
+      ]
+    },
+    {
+      "group": "Frameworks & Styling",
+      "items": [
+        "React",
+        "Tailwind CSS",
+        "SASS/SCSS",
+        "Bootstrap"
+      ]
+    },
+    {
+      "group": "Backend (learning)",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "MongoDB"
+      ]
+    },
+    {
+      "group": "Tools & Practices",
+      "items": [
+        "Git & GitHub",
+        "VS Code",
+        "Cursor",
+        "CSS Grid & Flexbox",
+        "BEM",
+        "API Integration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+/*
+  BRAND COLOURS (fixed on purpose: not editable from the admin).
+  Each colour has a light and a dark value. Use them in HTML via Tailwind
+  names: bg-page, bg-card, bg-soft, bg-chrome, text-ink, text-body,
+  text-muted, border-line, border-line-strong, text-accent, bg-primary, bg-ribbon.
+  Values are "R G B" so Tailwind opacity (e.g. bg-accent/20) works.
+*/
+:root {
+  --page: 250 247 248;        /* #faf7f8 page background */
+  --card: 255 255 255;        /* #ffffff cards */
+  --soft: 251 234 238;        /* #fbeaee pink containers / chips */
+  --chrome: 245 236 240;      /* #f5ecf0 browser-mockup bars */
+  --ink: 26 10 16;            /* #1a0a10 headings */
+  --body: 84 66 68;           /* #544244 paragraph text */
+  --muted: 135 114 116;       /* #877274 small labels */
+  --line: 235 220 225;        /* #ebdce1 borders */
+  --line-strong: 218 192 195; /* #dac0c3 dashed lines, doodles */
+  --accent: 184 37 95;        /* #b8255f signature pink */
+  --primary: 74 2 26;         /* #4a021a wine buttons */
+  --ribbon: 26 10 16;         /* #1a0a10 marquee strip */
+  --grid: 184 37 95;
+  color-scheme: light;
+}
+html.dark {
+  --page: 18 9 13;
+  --card: 30 17 22;
+  --soft: 52 24 35;
+  --chrome: 40 21 29;
+  --ink: 250 238 242;
+  --body: 210 190 196;
+  --muted: 160 136 143;
+  --line: 60 35 44;
+  --line-strong: 92 56 67;
+  --accent: 244 104 156;      /* lighter pink so it reads on dark */
+  --primary: 184 37 95;
+  --ribbon: 10 4 7;
+  --grid: 244 104 156;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body { transition: background-color .25s ease, color .25s ease; }
+
+.hero-grid-pattern {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgb(var(--grid) / .06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid) / .06) 1px, transparent 1px);
+}
+.polaroid-shadow {
+  box-shadow: 0 24px 50px -12px rgb(103 26 46 / .16), 0 8px 24px -4px rgb(0 0 0 / .06);
+}
+html.dark .polaroid-shadow { box-shadow: 0 24px 50px -12px rgb(0 0 0 / .6); }
+
+@keyframes slideUpFade { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.slide-up-fade { opacity: 0; animation: slideUpFade .8s cubic-bezier(.16,1,.3,1) forwards; }
+.delay-1 { animation-delay: .1s } .delay-2 { animation-delay: .2s } .delay-3 { animation-delay: .3s }
+.delay-4 { animation-delay: .4s } .delay-5 { animation-delay: .5s } .delay-6 { animation-delay: .6s }
+@media (prefers-reduced-motion: reduce) { .slide-up-fade { animation: none; opacity: 1; } .animate-marquee { animation: none; } }

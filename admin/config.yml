@@ -1,0 +1,183 @@
+# ADMIN PANEL SETTINGS (Decap CMS)
+# Every "collection" below is a menu item in /admin, and every "field" is a box in the form.
+# Saving in the admin commits the change to GitHub; Vercel then redeploys the site in ~1 minute.
+
+backend:
+  name: github
+  repo: bukola2005/portfolio
+  branch: main
+  base_url: https://www.owosenibukola.name.ng   # where api/auth lives (login with GitHub)
+  auth_endpoint: api/auth
+
+local_backend: true          # lets you test the admin on your laptop with `npx decap-server`
+site_url: https://www.owosenibukola.name.ng
+display_url: https://www.owosenibukola.name.ng
+media_folder: img/uploads    # images you upload are saved here
+public_folder: img/uploads
+
+collections:
+  - name: content
+    label: Website content
+    editor: { preview: false }
+    files:
+      # ---------------- PROFILE / HOME ----------------
+      - name: profile
+        label: "Profile & Home page"
+        file: content/profile.json
+        fields:
+          - label: Profile
+            name: profile
+            widget: object
+            fields:
+              - { label: "Short name (big headline)", name: name, widget: string }
+              - { label: "Full name (footer)", name: fullName, widget: string }
+              - { label: "Greeting above your name", name: greeting, widget: string }
+              - { label: "Job titles", name: roles, widget: list, hint: "Each one shows joined with &, e.g. Frontend Developer & Mobile Developer" }
+              - { label: "Tagline under photo", name: tagline, widget: text }
+              - { label: Location, name: location, widget: string }
+              - { label: "Photo", name: photo, widget: image }
+              - { label: "Photo description (for screen readers)", name: photoAlt, widget: string }
+              - { label: "Handwritten photo caption", name: photoCaption, widget: string }
+              - { label: Email, name: email, widget: string }
+              - label: "CV (PDF)"
+                name: cv
+                widget: file
+                media_folder: /cv
+                public_folder: cv
+                hint: "Upload your newest CV here. Every CV button on the site uses this file."
+              - label: Social links
+                name: socials
+                widget: object
+                fields:
+                  - { label: LinkedIn, name: linkedin, widget: string }
+                  - { label: GitHub, name: github, widget: string }
+                  - { label: Instagram, name: instagram, widget: string, required: false }
+          - { label: "Scrolling highlights strip", name: highlights, widget: list }
+          - label: "My stack (round badges)"
+            label_singular: badge
+            name: stack
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Full name (shown on hover)", name: name, widget: string }
+              - { label: "Short label in the circle", name: label, widget: string }
+
+      # ---------------- ABOUT ----------------
+      - name: about
+        label: "About page"
+        file: content/about.json
+        fields:
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: text, widget: text } }
+              - label: Quick facts
+                label_singular: fact
+                name: facts
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Icon name (from fonts.google.com/icons)", name: icon, widget: string, default: star }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: string }
+          - label: Skills
+            label_singular: skill group
+            name: skills
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { label: Group, name: group, widget: string }
+              - { label: Skills, name: items, widget: list }
+
+      # ---------------- EXPERIENCE ----------------
+      - name: experience
+        label: "Experience & Education"
+        file: content/experience.json
+        fields:
+          - label: Experience
+            label_singular: role
+            hint: "Put the newest role at the top."
+            name: experience
+            widget: list
+            summary: "{{fields.role}} @ {{fields.company}}"
+            fields:
+              - { label: Company, name: company, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: "Type (Internship, Full-time, Community…)", name: type, widget: string }
+              - { label: "Start (e.g. Jan 2026)", name: start, widget: string }
+              - { label: "End (e.g. Oct 2026 or Present)", name: end, widget: string, required: false }
+              - { label: "Current role? (shows green badge)", name: current, widget: boolean, default: false }
+              - { label: Location, name: location, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Bullet points, name: bullets, widget: list, required: false }
+          - label: Education
+            label_singular: school
+            name: education
+            widget: list
+            summary: "{{fields.degree}}, {{fields.school}}"
+            fields:
+              - { label: "School (short)", name: school, widget: string }
+              - { label: "School (full name)", name: schoolFull, widget: string }
+              - { label: Degree / programme, name: degree, widget: string }
+              - { label: "Period (e.g. Expected June 2028)", name: period, widget: string }
+              - { label: Location, name: location, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Bullet points, name: bullets, widget: list, required: false }
+
+      # ---------------- PROJECTS ----------------
+      - name: projects
+        label: "Projects"
+        file: content/projects.json
+        fields:
+          - label: Projects
+            label_singular: project
+            hint: "Drag ☰ to change the order on the site. Tick “Show on home page” for your best ones."
+            name: projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: "Tag (e.g. React, Hackathon)", name: tag, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Screenshot, name: image, widget: image, required: false }
+              - { label: Live site link, name: live, widget: string, required: false }
+              - { label: GitHub link, name: repo, widget: string, required: false }
+              - { label: "Show on home page?", name: featured, widget: boolean, default: false }
+
+      # ---------------- ARTICLES ----------------
+      - name: articles
+        label: "Articles"
+        file: content/articles.json
+        fields:
+          - label: Articles
+            label_singular: article
+            hint: "Put the newest article at the top."
+            name: articles
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: "Date (e.g. Dec 2026)", name: date, widget: string }
+              - { label: "Where it's published (LinkedIn, Medium, Hashnode…)", name: platform, widget: string, required: false }
+              - { label: Short summary, name: summary, widget: text }
+              - { label: Link to the article, name: url, widget: string }
+              - { label: Cover image, name: cover, widget: image, required: false }
+
+      # ---------------- AWARDS ----------------
+      - name: awards
+        label: "Awards & Recognition"
+        file: content/awards.json
+        fields:
+          - label: Awards
+            label_singular: award
+            name: awards
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: "Given by", name: issuer, widget: string }
+              - { label: Year, name: year, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - { label: "Show at top of home page?", name: featured, widget: boolean, default: false }
