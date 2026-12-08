@@ -1,0 +1,76 @@
+{
+  "projects": [
+    {
+      "title": "Pebble Math",
+      "tag": "React",
+      "description": "An interactive 2D math game teaching children addition, subtraction and money/saving through real-world market scenarios rather than worksheets.",
+      "image": "",
+      "live": "https://pebble-math.vercel.app",
+      "repo": "",
+      "featured": true
+    },
+    {
+      "title": "Weave",
+      "tag": "TypeScript",
+      "description": "A Trello/Notion-style collaborative board app (workspace → boards → columns → cards) with an interactive, drag-and-drop frontend.",
+      "image": "",
+      "live": "",
+      "repo": "https://github.com/bukola2005/weave",
+      "featured": true
+    },
+    {
+      "title": "SpeakPay",
+      "tag": "Solana • Hackathon",
+      "description": "Voice-controlled payments with enforced per-day and per-payment spending caps. I owned the frontend and led frontend–backend integration.",
+      "image": "",
+      "live": "https://speakpay.vercel.app",
+      "repo": "",
+      "featured": true
+    },
+    {
+      "title": "EduCycle",
+      "tag": "Hackathon",
+      "description": "Maps where education resources go unused and where reusable learning kits would help most. I owned the frontend and led frontend–backend integration.",
+      "image": "",
+      "live": "https://edu-cycle-iota.vercel.app",
+      "repo": "",
+      "featured": false
+    },
+    {
+      "title": "Lerion Alliance Program",
+      "tag": "Vanilla JS / Bootstrap 5",
+      "description": "A B2B partnership platform for businesses applying for premium digital services, with Cloudflare Turnstile protection and a 90+ Lighthouse mobile score.",
+      "image": "img/aillance.jpg",
+      "live": "https://aillance-project.vercel.app/",
+      "repo": "https://github.com/bukola2005/Aillance-project",
+      "featured": true
+    },
+    {
+      "title": "Myfaysal Digital Wallet",
+      "tag": "FinTech Web App",
+      "description": "A responsive web app simulating a modern digital wallet with a focus on seamless UX and optimized micro-interactions.",
+      "image": "img/myfaysal.jpg",
+      "live": "https://myfasal-landingpage-master-s7jt.vercel.app/",
+      "repo": "https://github.com/bukola2005/myfasal-landingpage-master",
+      "featured": false
+    },
+    {
+      "title": "Boldo Landing Page",
+      "tag": "SCSS & Animations",
+      "description": "A fully responsive, animated landing page refactored for better layout interactivity, performance, and mobile experience.",
+      "image": "img/boldo.png",
+      "live": "https://boldo-project-master.vercel.app/",
+      "repo": "https://github.com/bukola2005/Boldo-Project-master",
+      "featured": false
+    },
+    {
+      "title": "Sign-Up Form",
+      "tag": "HTML & SCSS",
+      "description": "A responsive, mobile-first sign-up form with modern navigation and glassmorphism hover animations.",
+      "image": "img/signup.png",
+      "live": "https://my-form-project-sigma.vercel.app/",
+      "repo": "https://github.com/bukola2005/my-form-project",
+      "featured": false
+    }
+  ]
+}
