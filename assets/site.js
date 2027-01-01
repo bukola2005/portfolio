@@ -291,7 +291,7 @@ const render = {
         ${d.skills.map((s) => `<div class="bg-card p-6 rounded-2xl border border-line"><h3 class="text-sm font-bold uppercase tracking-wider text-muted mb-3">${esc(s.group)}</h3>
           <div class="flex flex-wrap gap-2">${s.items.map((i) => `<span class="px-3 py-1 rounded-full text-sm font-semibold bg-soft text-ink">${esc(i)}</span>`).join("")}</div></div>`).join("")}
       </div>`, "bg-card border-y border-line")}
-    ${d.awards.length ? wrap(`${h2Head("Recognition", "Awards & recognition")}<div class="grid grid-cols-1 md:grid-cols-2 gap-5">${d.awards.map(awardCard).join("")}</div>`) : ""}`;
+    ${d.awards.length ? wrap(`${h2Head("Recognition", "Achievements")}<div class="grid grid-cols-1 md:grid-cols-2 gap-5">${d.awards.map(awardCard).join("")}</div>`) : ""}`;
   },
 
   experience(d) {

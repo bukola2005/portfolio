@@ -2,42 +2,49 @@
   "awards": [
     {
       "title": "3rd place, Lagos Hackathon",
-      "issuer": "Lagos Hackathon, with inheritKin",
+      "issuer": "",
       "year": "December 2026",
-      "description": "Placed 3rd with inheritKin, a next of kin inheritance vault, co-built with Samuel John.",
+      "description": "With inheritKin.",
       "featured": false
     },
     {
       "title": "NACOS Female Tech Personality of the Year",
-      "issuer": "NACOS LASUSTECH",
+      "issuer": "LASUSTECH",
       "year": "",
       "description": "",
       "featured": true
     },
     {
-      "title": "Monica Student Ambassador",
-      "issuer": "Monica Student Ambassador Programme",
+      "title": "Selected, Monica Student Ambassador Programme",
+      "issuer": "",
       "year": "December 2026",
-      "description": "Selected for the Monica Student Ambassador Programme.",
+      "description": "",
       "featured": false
     },
     {
       "title": "3MTT NextGen Fellowship",
-      "issuer": "3MTT",
+      "issuer": "Software development",
       "year": "",
-      "description": "NextGen Fellowship in software development.",
+      "description": "3MTT is the Federal Government 3 Million Technical Talent programme, free technical training with mentorship and project experience. The NextGen Fellowship is its Airtel Africa Foundation track.",
       "featured": false
     },
     {
-      "title": "Host, games and icebreaker sessions",
-      "issuer": "HerTechNexus Launch Day",
+      "title": "Event Coordinator, HerTechNexus Launch Day",
+      "issuer": "",
       "year": "December 2026",
-      "description": "Hosted the games and icebreaker sessions at HerTechNexus Launch Day.",
+      "description": "",
       "featured": false
     },
     {
-      "title": "Member, Matrix charity fellowship",
-      "issuer": "Matrix",
+      "title": "3rd place, Canvathon Africa",
+      "issuer": "",
+      "year": "",
+      "description": "Canva design hackathon at SAIL Innovation Lab.",
+      "featured": false
+    },
+    {
+      "title": "Member, Rotary Club Ikoyi Metro",
+      "issuer": "",
       "year": "",
       "description": "",
       "featured": false
