@@ -1,5 +1,7 @@
 // Step 2 of admin login: GitHub sends you back here; we swap the one-time code for a token
 // and hand it to the admin window. The token only works for GitHub accounts that can edit the repo.
+const OWNER = "bukola2005";
+const REPO = `${OWNER}/portfolio`;
 const ALLOWED_ORIGINS = ["https://www.owosenibukola.name.ng", "https://owosenibukola.name.ng"];
 
 module.exports = async (req, res) => {
@@ -34,6 +36,25 @@ module.exports = async (req, res) => {
     });
     const data = await r.json();
     if (!data.access_token) return reply("error", { message: data.error_description || "GitHub did not return a token." });
+
+    // Check who just logged in. Only an account that can edit the portfolio gets in;
+    // anyone else is told which account they used and gets nothing.
+    const gh = (path) => fetch(`https://api.github.com${path}`, {
+      headers: { Authorization: `Bearer ${data.access_token}`, Accept: "application/vnd.github+json", "User-Agent": "portfolio-admin" },
+    });
+    const [userRes, repoRes] = await Promise.all([gh("/user"), gh(`/repos/${REPO}`)]);
+    const user = userRes.ok ? await userRes.json() : {};
+    const repo = repoRes.ok ? await repoRes.json() : {};
+    const scopes = userRes.headers.get("x-oauth-scopes") || "";
+    if (!repo.permissions || !repo.permissions.push) {
+      return reply("error", {
+        message: `You logged in as @${user.login || "unknown"}, which can't edit ${REPO}. ` +
+          `On github.com, sign out, sign back in as ${OWNER}, then try again.`,
+      });
+    }
+    if (!/\brepo\b/.test(scopes)) {
+      return reply("error", { message: "GitHub didn't give the admin permission to save. Try logging in again and tap Authorize." });
+    }
     reply("success", { token: data.access_token, provider: "github" });
   } catch (e) {
     reply("error", { message: "Could not reach GitHub." });

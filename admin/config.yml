@@ -178,10 +178,10 @@ collections:
 
       # ---------------- AWARDS ----------------
       - name: awards
-        label: "Awards & Recognition"
+        label: "Achievements"
         file: content/awards.json
         fields:
-          - label: Awards
+          - label: Achievements
             label_singular: award
             name: awards
             widget: list

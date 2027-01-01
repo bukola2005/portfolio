@@ -4,10 +4,11 @@
       "title": "inheritKin",
       "tag": "Solana • Hackathon • 3rd place",
       "description": "A next of kin inheritance vault built at the Lagos Hackathon, 11 December 2026, at Enyata HQ, Mushin, where we placed 3rd. You name your next of kin in advance, and your money releases to your people if you die or stop checking in. Your money, for your people, no fight. I owned the frontend and UX, and co-built it with Samuel John. Runs on Solana devnet with test SOL.",
-      "image": "",
+      "image": "img/projects/inheritkin.jpg",
       "live": "https://inheritkin.vercel.app",
       "repo": "https://github.com/jayo14/kin",
-      "featured": true
+      "featured": true,
+      "imageMobile": "img/projects/inheritkin-phone.jpg"
     },
     {
       "title": "SpeakPay",
