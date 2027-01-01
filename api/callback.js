@@ -1,5 +1,7 @@
 // Step 2 of admin login: GitHub sends you back here; we swap the one-time code for a token
 // and hand it to the admin window. The token only works for GitHub accounts that can edit the repo.
+const ALLOWED_ORIGINS = ["https://www.owosenibukola.name.ng", "https://owosenibukola.name.ng"];
+
 module.exports = async (req, res) => {
   const { code, state } = req.query;
   const cookie = (req.headers.cookie || "").match(/decap_oauth_state=([a-f0-9]+)/);
@@ -9,13 +11,16 @@ module.exports = async (req, res) => {
     res.setHeader("Set-Cookie", "decap_oauth_state=; Path=/api; Max-Age=0");
     res.end(`<!doctype html><p>Finishing login…</p><script>
       (function () {
+        // The admin may be open on the www or the non-www address; accept only those two.
+        var allowed = ${JSON.stringify(ALLOWED_ORIGINS)};
         function receive(e) {
-          if (e.origin !== window.location.origin) return;
+          if (allowed.indexOf(e.origin) === -1) return;
           window.opener.postMessage(${msg}, e.origin);
           window.removeEventListener("message", receive);
         }
         window.addEventListener("message", receive);
-        window.opener.postMessage("authorizing:github", window.location.origin);
+        // This first message carries no secret, so it may go to whichever address opened the login.
+        window.opener.postMessage("authorizing:github", "*");
       })();
     </script>`);
   };

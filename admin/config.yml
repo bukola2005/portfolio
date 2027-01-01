@@ -54,6 +54,7 @@ collections:
                   - { label: GitHub, name: github, widget: string }
                   - { label: Instagram, name: instagram, widget: string, required: false }
                   - { label: X (Twitter), name: x, widget: string, required: false }
+                  - { label: dev.to, name: devto, widget: string, required: false }
           - { label: "Scrolling highlights strip", name: highlights, widget: list }
           - label: "My stack (round badges)"
             label_singular: badge

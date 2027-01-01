@@ -1,3 +1,12 @@
 {
-  "articles": []
+  "articles": [
+    {
+      "title": "I Expected a Mentor. I Ended Up Building Pebble Math on My Own.",
+      "date": "Dec 2026",
+      "platform": "dev.to",
+      "summary": "What my remote internship at Movable Games really taught me: taking ownership of Pebble Math from a story set in a Nigerian market to the finished game, learning Supabase and team GitHub along the way, and the privacy issue I caught in the Network tab while building for children.",
+      "url": "https://dev.to/b2ktechie/i-expected-a-mentor-i-ended-up-building-pebble-math-on-my-own-5ea1",
+      "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxsnmqgzjzum5vv26ynd9.png"
+    }
+  ]
 }
