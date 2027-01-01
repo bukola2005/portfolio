@@ -75,6 +75,7 @@ function footer(p) {
           <a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.github)}"${ext(p.socials.github)}>${SVG.github}<span>GitHub</span></a>
           ${p.socials.instagram ? `<a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.instagram)}"${ext(p.socials.instagram)}>${icon("photo_camera")}<span>Instagram</span></a>` : ""}
           ${p.socials.x ? `<a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.x)}"${ext(p.socials.x)}><span class="font-black text-[15px] leading-none">𝕏</span><span>X</span></a>` : ""}
+          ${p.socials.devto ? `<a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.devto)}"${ext(p.socials.devto)}><span class="font-black text-[11px] leading-none border-2 border-current rounded px-0.5">DEV</span><span>dev.to</span></a>` : ""}
           <a class="flex items-center gap-2 hover:text-accent transition-colors" href="mailto:${esc(p.email)}">${icon("mail")}<span>Email</span></a>
           <a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.cv)}" target="_blank" rel="noopener">${icon("description")}<span>Resume</span></a>
         </div>
@@ -318,7 +319,7 @@ const render = {
            <div class="w-14 h-14 rounded-full bg-soft text-accent flex items-center justify-center mx-auto mb-4">${icon("edit_note", "text-[28px]")}</div>
            <h2 class="text-xl font-bold text-ink mb-2">Articles are on the way</h2>
            <p class="text-body mb-6">I share notes on my tech journey, React and community building. Until they land here, you can read my posts on LinkedIn.</p>
-           <a href="${esc(d.profile.socials.linkedin)}"${ext(d.profile.socials.linkedin)} class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white text-sm font-bold hover:bg-accent transition-colors">${SVG.linkedin}<span>Read on LinkedIn</span></a>
+           <a href="${esc(d.profile.socials.devto || d.profile.socials.linkedin)}"${ext(d.profile.socials.devto || d.profile.socials.linkedin)} class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white text-sm font-bold hover:bg-accent transition-colors"><span>${d.profile.socials.devto ? "Read on dev.to" : "Read on LinkedIn"}</span></a>
          </div>`;
     return wrap(`${sectionHead("Writing", "Articles", "Thoughts on frontend development, learning in public, and tech communities.")}${body}`, "hero-grid-pattern min-h-[60vh]");
   },

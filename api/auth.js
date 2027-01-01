@@ -6,8 +6,8 @@ module.exports = (req, res) => {
   const clientId = process.env.GITHUB_CLIENT_ID;
   if (!clientId) return res.status(500).send("GITHUB_CLIENT_ID is not set in Vercel.");
   const state = crypto.randomBytes(16).toString("hex");
-  const host = req.headers["x-forwarded-host"] || req.headers.host;
-  const redirect = `https://${host}/api/callback`;
+  // Must match the "Authorization callback URL" in the GitHub OAuth App exactly.
+  const redirect = process.env.GITHUB_CALLBACK_URL || "https://www.owosenibukola.name.ng/api/callback";
   res.setHeader("Set-Cookie", `decap_oauth_state=${state}; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
   const url = new URL("https://github.com/login/oauth/authorize");
   url.searchParams.set("client_id", clientId);

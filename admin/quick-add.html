@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Quick add | Admin</title>
+    <style>
+      :root { --accent: #b8255f; --wine: #4a021a; --ink: #1a0a10; --body: #544244; --muted: #877274; --line: #ebdce1; --soft: #fbeaee; --page: #faf7f8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--ink); }
+      header { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 18px; display: flex; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; }
+      header b { color: var(--accent); font-size: 18px; }
+      header a { color: var(--body); text-decoration: none; font-size: 14px; font-weight: 600; }
+      main { max-width: 720px; margin: 0 auto; padding: 18px; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tabs button { flex: 1; padding: 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 15px; color: var(--ink); }
+      .tabs button[aria-selected="true"] { background: var(--wine); color: #fff; border-color: var(--wine); }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+      h2 { margin: 0 0 4px; font-size: 20px; }
+      p.hint { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+      label { display: block; font-size: 13px; font-weight: 700; color: var(--body); margin: 12px 0 4px; }
+      input[type=url], input[type=text], textarea, select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: #fff; color: var(--ink); }
+      textarea { min-height: 110px; resize: vertical; }
+      .row { display: flex; gap: 10px; align-items: center; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; border-radius: 999px; border: 0; background: var(--wine); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+      .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+      .btn.small { padding: 6px 12px; font-size: 13px; }
+      .btn:disabled { opacity: .5; cursor: wait; }
+      .wide { width: 100%; margin-top: 16px; }
+      .shots { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; align-items: start; margin-top: 8px; }
+      .shots figure { margin: 0; } .shots img, .cover img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; background: var(--soft); }
+      figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+      .cover img { max-height: 220px; object-fit: cover; margin-top: 8px; }
+      .msg { padding: 12px 14px; border-radius: 12px; margin: 12px 0 0; font-size: 14px; }
+      .msg.err { background: #fde8ec; color: #8e0e3e; } .msg.ok { background: #e7f7ee; color: #14532d; } .msg.info { background: var(--soft); color: var(--wine); }
+      .hidden { display: none !important; }
+      .check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--body); }
+      .check input { width: 20px; height: 20px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>⚡ Quick add</b>
+      <nav class="row"><a href="/admin/">← Admin</a><a href="/" target="_blank" rel="noopener">View site ↗</a></nav>
+    </header>
+    <main>
+      <div id="loginNote" class="card hidden">
+        <h2>Log in first</h2>
+        <p class="hint">Quick add uses your admin login. Open the admin, log in with GitHub, then come back here.</p>
+        <a class="btn" href="/admin/">Open the admin</a>
+      </div>
+
+      <div id="app" class="hidden">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="article">Article</button>
+          <button role="tab" aria-selected="false" data-tab="project">Project</button>
+        </div>
+
+        <!-- ARTICLE -->
+        <section id="tab-article">
+          <div class="card">
+            <h2>Add an article</h2>
+            <p class="hint">Paste the link to your article (dev.to, Medium, Hashnode, LinkedIn…). The details fill in for you.</p>
+            <input id="aUrl" type="url" inputmode="url" placeholder="https://dev.to/b2ktechie/…" />
+            <button id="aFetch" class="btn wide">Fetch details</button>
+            <div id="aMsg"></div>
+          </div>
+          <div id="aForm" class="card hidden">
+            <h2>Check the details</h2>
+            <p class="hint">Fix anything that's off. The summary is what visitors read on the card.</p>
+            <label for="aTitle">Title</label><input id="aTitle" type="text" />
+            <label for="aSummary">Short summary</label><textarea id="aSummary"></textarea>
+            <div class="row">
+              <div style="flex:1"><label for="aDate">Date</label><input id="aDate" type="text" placeholder="Dec 2026" /></div>
+              <div style="flex:1"><label for="aPlatform">Published on</label><input id="aPlatform" type="text" /></div>
+            </div>
+            <label for="aCover">Cover image link</label><input id="aCover" type="url" />
+            <div class="cover"><img id="aCoverImg" alt="" /></div>
+            <label for="aPos">Where on the page</label>
+            <select id="aPos"><option value="top">At the top (newest)</option><option value="bottom">At the bottom</option></select>
+            <button id="aSave" class="btn wide">Add to my site</button>
+            <div id="aSaveMsg"></div>
+          </div>
+        </section>
+
+        <!-- PROJECT -->
+        <section id="tab-project" class="hidden">
+          <div class="card">
+            <h2>Add or update a project</h2>
+            <p class="hint">Paste the GitHub link and the live website. It reads the README and takes laptop and phone screenshots of the site.</p>
+            <label for="pRepo">GitHub link</label><input id="pRepo" type="url" inputmode="url" placeholder="https://github.com/bukola2005/weave" />
+            <label for="pLive">Live website (optional)</label><input id="pLive" type="url" inputmode="url" placeholder="https://weave-virid-three.vercel.app" />
+            <label class="check"><input id="pShots" type="checkbox" checked /> Take screenshots of the live website</label>
+            <button id="pFetch" class="btn wide">Fetch details</button>
+            <div id="pMsg"></div>
+          </div>
+          <div id="pForm" class="card hidden">
+            <h2>Check the details</h2>
+            <p id="pExisting" class="msg info hidden"></p>
+            <label for="pTitle">Title</label><input id="pTitle" type="text" />
+            <label for="pTag">Tag</label><input id="pTag" type="text" placeholder="React • Hackathon" />
+            <label for="pDesc">Description</label><textarea id="pDesc"></textarea>
+            <div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
+              <button id="pUseRepo" class="btn secondary small" type="button">Use GitHub description</button>
+              <button id="pUseReadme" class="btn secondary small" type="button">Use README summary</button>
+            </div>
+            <label for="pLiveOut">Live link</label><input id="pLiveOut" type="url" />
+            <label for="pRepoOut">GitHub link</label><input id="pRepoOut" type="url" />
+            <div id="pShotBox" class="hidden">
+              <label>Screenshots</label>
+              <div class="shots">
+                <figure><img id="pDesk" alt="Laptop screenshot" /><figcaption>Laptop</figcaption></figure>
+                <figure><img id="pPhone" alt="Phone screenshot" /><figcaption>Phone</figcaption></figure>
+              </div>
+              <label class="check"><input id="pUseShots" type="checkbox" checked /> Use these screenshots</label>
+            </div>
+            <label class="check"><input id="pFeatured" type="checkbox" /> Show on the home page</label>
+            <label for="pPos">Where on the Projects page (new projects only)</label>
+            <select id="pPos"><option value="top">At the top</option><option value="bottom">At the bottom</option></select>
+            <button id="pSave" class="btn wide">Save to my site</button>
+            <div id="pSaveMsg"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const REPO = "bukola2005/portfolio";
+      const BRANCH = "main";
+      const $ = (id) => document.getElementById(id);
+
+      // ---------- login (reuses the admin's GitHub login) ----------
+      let token = "";
+      try { token = (JSON.parse(localStorage.getItem("decap-cms-user") || "{}").token) || ""; } catch (e) {}
+      $(token ? "app" : "loginNote").classList.remove("hidden");
+
+      function show(el, text, kind) { $(el).innerHTML = text ? `<p class="msg ${kind}">${text}</p>` : ""; }
+      const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      async function busy(btn, label, fn) {
+        const old = btn.textContent; btn.disabled = true; btn.textContent = label;
+        try { return await fn(); } finally { btn.disabled = false; btn.textContent = old; }
+      }
+
+      // ---------- GitHub helpers ----------
+      async function gh(path, opts = {}) {
+        const r = await fetch(`https://api.github.com${path}`, {
+          ...opts,
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", ...(opts.headers || {}) },
+        });
+        if (r.status === 401) throw new Error("Your login has expired. Open the admin, log out and log in again.");
+        return r;
+      }
+      const toB64 = (str) => btoa(unescape(encodeURIComponent(str)));
+      const fromB64 = (b64) => decodeURIComponent(escape(atob(b64.replace(/\n/g, ""))));
+      async function readFile(path) {
+        const r = await gh(`/repos/${REPO}/contents/${path}?ref=${BRANCH}`);
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error(`Couldn't read ${path} (${r.status}).`);
+        return r.json();
+      }
+      async function writeFile(path, base64, message) {
+        const existing = await readFile(path);
+        const r = await gh(`/repos/${REPO}/contents/${path}`, {
+          method: "PUT",
+          body: JSON.stringify({ message, content: base64, branch: BRANCH, ...(existing ? { sha: existing.sha } : {}) }),
+        });
+        if (!r.ok) throw new Error(`Couldn't save ${path} (${r.status}). ${(await r.json()).message || ""}`);
+      }
+      async function updateJson(path, change, message) {
+        const f = await readFile(path);
+        const data = JSON.parse(fromB64(f.content));
+        change(data);
+        await writeFile(path, toB64(JSON.stringify(data, null, 2) + "\n"), message);
+      }
+      async function api(path) {
+        const r = await fetch(path, { headers: { Authorization: `Bearer ${token}` } });
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(body.error || `Something went wrong (${r.status}).`);
+        return body;
+      }
+      const doneText = "Saved! Your site updates in about a minute. You can add another one.";
+
+      // ---------- tabs ----------
+      document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+        $("tab-article").classList.toggle("hidden", b.dataset.tab !== "article");
+        $("tab-project").classList.toggle("hidden", b.dataset.tab !== "project");
+      }));
+
+      // ---------- ARTICLE ----------
+      $("aCover").addEventListener("input", () => { $("aCoverImg").src = $("aCover").value; });
+      $("aFetch").addEventListener("click", () => busy($("aFetch"), "Fetching…", async () => {
+        show("aMsg"); show("aSaveMsg");
+        const url = $("aUrl").value.trim();
+        if (!url) return show("aMsg", "Paste a link first.", "err");
+        try {
+          const a = await api(`/api/import/article?url=${encodeURIComponent(url)}`);
+          $("aTitle").value = a.title || ""; $("aSummary").value = a.summary || "";
+          $("aDate").value = a.date || ""; $("aPlatform").value = a.platform || "";
+          $("aCover").value = a.cover || ""; $("aCoverImg").src = a.cover || "";
+          $("aForm").dataset.url = a.url || url;
+          $("aForm").classList.remove("hidden");
+          show("aMsg", "Got it. Check the details below. Some sites give a weak summary, so it's worth rewriting in your own words.", "info");
+        } catch (e) { show("aMsg", escapeHtml(e.message), "err"); }
+      }));
+      $("aSave").addEventListener("click", () => busy($("aSave"), "Saving…", async () => {
+        show("aSaveMsg");
+        const item = {
+          title: $("aTitle").value.trim(), date: $("aDate").value.trim(), platform: $("aPlatform").value.trim(),
+          summary: $("aSummary").value.trim(), url: $("aForm").dataset.url, cover: $("aCover").value.trim(),
+        };
+        if (!item.title || !item.url) return show("aSaveMsg", "A title and link are needed.", "err");
+        try {
+          let replaced = false;
+          await updateJson("content/articles.json", (d) => {
+            d.articles = d.articles || [];
+            const i = d.articles.findIndex((x) => x.url === item.url);
+            if (i >= 0) { d.articles[i] = item; replaced = true; }
+            else if ($("aPos").value === "top") d.articles.unshift(item); else d.articles.push(item);
+          }, `${replaced ? "Update" : "Add"} article: ${item.title}`);
+          show("aMsg", (replaced ? "That article was already on your site, so it was updated. " : "") + doneText, "ok");
+          $("aUrl").value = ""; $("aForm").classList.add("hidden");
+        } catch (e) { show("aSaveMsg", escapeHtml(e.message), "err"); }
+      }));
+
+      // ---------- PROJECT ----------
+      let repoInfo = null, readmeSummary = "", shots = {};
+      const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const prettyName = (n) => n.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+      function summarizeReadme(md) {
+        const text = md
+          .replace(/```[\s\S]*?```/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ")
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+        const paras = text.split(/\n\s*\n/).map((p) => p.trim())
+          .filter((p) => p && !/^#/.test(p) && !/^[|>\-*]/.test(p) && p.replace(/[^a-z]/gi, "").length > 60);
+        const first = (paras[0] || "").replace(/\s+/g, " ").replace(/[*_`]/g, "");
+        return first.length > 320 ? first.slice(0, 320).replace(/\s+\S*$/, "") + "…" : first;
+      }
+      function parseRepo(url) {
+        const m = String(url).match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
+        return m ? { owner: m[1], name: m[2].replace(/\.git$/, "") } : null;
+      }
+      $("pUseRepo").addEventListener("click", () => { if (repoInfo && repoInfo.description) $("pDesc").value = repoInfo.description; });
+      $("pUseReadme").addEventListener("click", () => { if (readmeSummary) $("pDesc").value = readmeSummary; });
+
+      $("pFetch").addEventListener("click", () => busy($("pFetch"), "Fetching… (screenshots take ~20 seconds)", async () => {
+        show("pMsg"); show("pSaveMsg"); shots = {}; $("pShotBox").classList.add("hidden");
+        const repo = parseRepo($("pRepo").value);
+        let live = $("pLive").value.trim();
+        if (!repo && !live) return show("pMsg", "Paste a GitHub link, a live website, or both.", "err");
+        const notes = [];
+        repoInfo = null; readmeSummary = "";
+        if (repo) {
+          const r = await gh(`/repos/${repo.owner}/${repo.name}`);
+          if (r.ok) {
+            repoInfo = await r.json();
+            const rd = await gh(`/repos/${repo.owner}/${repo.name}/readme`, { headers: { Accept: "application/vnd.github.raw+json" } });
+            if (rd.ok) readmeSummary = summarizeReadme(await rd.text()); else notes.push("No README found.");
+            if (!live && repoInfo.homepage) live = repoInfo.homepage;
+          } else notes.push("Couldn't open that GitHub repo. Is the link right, and is it public?");
+        }
+        if (live && $("pShots").checked) {
+          for (const device of ["desktop", "phone"]) {
+            show("pMsg", `Taking the ${device === "desktop" ? "laptop" : "phone"} screenshot…`, "info");
+            try { shots[device] = await api(`/api/import/screenshot?device=${device}&url=${encodeURIComponent(live)}`); }
+            catch (e) { notes.push(`${device === "desktop" ? "Laptop" : "Phone"} screenshot: ${e.message}`); }
+          }
+        }
+        // fill the form
+        const name = repoInfo ? prettyName(repoInfo.name) : new URL(live).hostname.split(".")[0];
+        const tags = repoInfo ? [repoInfo.language, ...(repoInfo.topics || []).slice(0, 2)].filter(Boolean) : [];
+        $("pTitle").value = name; $("pTag").value = tags.join(" • ");
+        $("pDesc").value = (repoInfo && repoInfo.description) || readmeSummary || "";
+        $("pLiveOut").value = live || ""; $("pRepoOut").value = repoInfo ? repoInfo.html_url : "";
+        $("pFeatured").checked = false;
+        if (shots.desktop || shots.phone) {
+          $("pDesk").src = shots.desktop ? `data:${shots.desktop.mime};base64,${shots.desktop.base64}` : "";
+          $("pPhone").src = shots.phone ? `data:${shots.phone.mime};base64,${shots.phone.base64}` : "";
+          $("pShotBox").classList.remove("hidden");
+        }
+        // already on the site?
+        $("pExisting").classList.add("hidden");
+        const f = await readFile("content/projects.json");
+        const list = JSON.parse(fromB64(f.content)).projects || [];
+        const match = list.find((p) => (p.repo && repoInfo && p.repo.toLowerCase() === repoInfo.html_url.toLowerCase()) || (p.live && live && p.live.replace(/\/$/, "") === live.replace(/\/$/, "")));
+        $("pForm").dataset.match = match ? match.title : "";
+        if (match) {
+          $("pTitle").value = match.title; $("pTag").value = match.tag || $("pTag").value; $("pFeatured").checked = !!match.featured;
+          if (match.description) $("pDesc").value = match.description;
+          $("pExisting").textContent = `"${match.title}" is already on your site. Saving will update it and keep its place in the list. Use the buttons under the description to swap in the GitHub or README text.`;
+          $("pExisting").classList.remove("hidden");
+        }
+        $("pForm").classList.remove("hidden");
+        show("pMsg", notes.length ? notes.map(escapeHtml).join("<br>") : "Got it. Check the details below.", notes.length ? "err" : "info");
+      }).catch((e) => show("pMsg", escapeHtml(e.message), "err")));
+
+      $("pSave").addEventListener("click", () => busy($("pSave"), "Saving…", async () => {
+        show("pSaveMsg");
+        const title = $("pTitle").value.trim();
+        if (!title) return show("pSaveMsg", "A title is needed.", "err");
+        try {
+          const slug = slugify(title);
+          const paths = {};
+          if ($("pUseShots").checked && !$("pShotBox").classList.contains("hidden")) {
+            if (shots.desktop) { paths.image = `img/projects/${slug}.jpg`; await writeFile(paths.image, shots.desktop.base64, `Add laptop screenshot: ${title}`); }
+            if (shots.phone) { paths.imageMobile = `img/projects/${slug}-phone.jpg`; await writeFile(paths.imageMobile, shots.phone.base64, `Add phone screenshot: ${title}`); }
+          }
+          const matchTitle = $("pForm").dataset.match;
+          await updateJson("content/projects.json", (d) => {
+            d.projects = d.projects || [];
+            const i = d.projects.findIndex((p) => p.title === matchTitle && matchTitle);
+            const base = i >= 0 ? d.projects[i] : { image: "", live: "", repo: "", featured: false };
+            const item = { ...base, title, tag: $("pTag").value.trim(), description: $("pDesc").value.trim(),
+              live: $("pLiveOut").value.trim(), repo: $("pRepoOut").value.trim(), featured: $("pFeatured").checked, ...paths };
+            if (i >= 0) d.projects[i] = item; else if ($("pPos").value === "top") d.projects.unshift(item); else d.projects.push(item);
+          }, `${matchTitle ? "Update" : "Add"} project: ${title}`);
+          show("pMsg", doneText, "ok");
+          $("pForm").classList.add("hidden"); $("pRepo").value = ""; $("pLive").value = ""; shots = {};
+        } catch (e) { show("pSaveMsg", escapeHtml(e.message), "err"); }
+      }));
+    </script>
+  </body>
+</html>

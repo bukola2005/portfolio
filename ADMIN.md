@@ -45,6 +45,33 @@ Open `/admin`, click **Login with GitHub**, approve, and you're in.
 | Add a new job or role | Experience & Education → Add role (put newest first) |
 | Add an award | Awards & Recognition → Add award |
 
+## ⚡ Quick add: paste a link, it fills everything in
+
+In the admin, tap **⚡ Quick add from link** (bottom-right), or open `/admin/quick-add.html`.
+You must be logged into the admin first.
+
+**Article:** paste the link (dev.to, Medium, Hashnode, LinkedIn…) → **Fetch details**. The title, date,
+site, summary and cover image fill in. Rewrite the summary if it's weak, then **Add to my site**.
+Adding the same link again updates that article instead of duplicating it.
+
+**Project:** paste the GitHub link and/or the live website → **Fetch details**. It reads the repo's
+description, README and topics, and takes a laptop and a phone screenshot of the live site.
+If the project is already on your site, saving updates it and keeps its place.
+
+Screenshots come from the free Microlink service (about 50 a day). If it says the limit is used up,
+try the next day, or upload a screenshot yourself in Projects. For more, create a key at microlink.io
+and add it in Vercel as `MICROLINK_API_KEY`.
+
+## If the admin doesn't work
+
+1. Open `https://www.owosenibukola.name.ng/api/status`. Both `githubClientIdSet` and
+   `githubClientSecretSet` should say `true`.
+2. Open the admin **directly in Chrome or Safari**, not from a link inside WhatsApp, Instagram or
+   LinkedIn: their built-in browsers block the login pop-up.
+3. If nothing happens when you tap Login, allow pop-ups for the site.
+4. If GitHub shows "redirect_uri is not associated", the OAuth App's callback URL must be exactly
+   `https://www.owosenibukola.name.ng/api/callback`.
+
 ## Testing the admin on your laptop (optional)
 In the project folder run `npx decap-server`, then open the site with VS Code Live Server and go to `/admin/`.
 Changes save straight into your local files instead of GitHub.
