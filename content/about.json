@@ -2,14 +2,15 @@
   "about": {
     "heading": "Get to know me.",
     "paragraphs": [
-      "I am a Computer Science student at LASUSTECH and a Frontend Developer specializing in HTML, CSS, JavaScript, TypeScript and React. As a notoriously fast learner (and a bit of an overthinker), I channel my meticulous nature into building highly interactive, accessible web experiences.",
-      "Beyond just writing code, I am deeply passionate about community and continuous growth. Whether I am documenting my tech journey, breaking down complex React concepts to help my peers, or connecting with inspiring professionals at events like the Wetech Conference, I believe that technology is about making an impact across all fields."
+      "I am a junior frontend developer and 300 level Computer Science student at LASUSTECH. I build with React and Node.js, and I care about products that real people can actually use.",
+      "Outside code, I lead community. I am Lady Vice President of NACOS LASUSTECH for 2026/2027, where I am building Ladies in Tech, a women's division under NACOS with its own chapters and representation, for women in computing in every field. I am also Assistant Community Manager at Ikorodu Tech Community and a community builder and manager at Tech Explorer. In December 2026 I was selected as a Monica Student Ambassador.",
+      "My goal is simple. Build real skill, build real confidence, and be the big sister in tech I wished I had."
     ],
     "facts": [
       {
         "icon": "school",
         "title": "Academic",
-        "text": "4.25 CGPA • CS Student"
+        "text": "300 level Computer Science, LASUSTECH"
       },
       {
         "icon": "palette",
@@ -21,7 +22,11 @@
         "title": "Side Quests",
         "text": "Navigating the highs and lows of trading."
       }
-    ]
+    ],
+    "ladiesInTech": {
+      "heading": "Ladies in Tech",
+      "text": "Ladies in Tech exists because women experience tech differently. Our vision is bigger than one school. We are building a women's division under NACOS, with its own chapters and its own representation, for women in computing in every field. If NACOS can be in every school, then Ladies in Tech can be in every school too. As long as NACOS is there, we can be there."
+    }
   },
   "skills": [
     {
@@ -43,11 +48,11 @@
       ]
     },
     {
-      "group": "Backend (learning)",
+      "group": "Backend",
       "items": [
         "Node.js",
-        "Express.js",
-        "MongoDB"
+        "Express.js (learning)",
+        "MongoDB (learning)"
       ]
     },
     {

@@ -1,6 +1,19 @@
 {
   "experience": [
     {
+      "company": "NACOS LASUSTECH",
+      "role": "Lady Vice President",
+      "type": "Student Leadership",
+      "start": "2026/2027",
+      "end": "",
+      "current": true,
+      "location": "Ikorodu, Lagos",
+      "summary": "Building Ladies in Tech (LIT), a women's division under NACOS with its own chapters and representation, for women in computing in every field.",
+      "bullets": [
+        "Recruiting and leading a volunteer team across events, media, partnerships, opportunities, design and community."
+      ]
+    },
+    {
       "company": "Ikorodu Tech Community",
       "role": "Assistant Community Manager",
       "type": "Community Leadership",
@@ -8,11 +21,33 @@
       "end": "Present",
       "current": true,
       "location": "Ikorodu, Lagos",
-      "summary": "Driving community engagement for a growing tech community, building a themed weekly content calendar and coordinating member activity and event recaps.",
+      "summary": "Community engagement, a weekly content calendar, member activity and event recaps for a growing tech community.",
       "bullets": [
         "Built and run a themed weekly content calendar to keep members engaged.",
         "Launched a dedicated onboarding flow for new members, separating introductions from the main channel to improve early engagement."
       ]
+    },
+    {
+      "company": "Tech Explorer",
+      "role": "Community Builder and Manager",
+      "type": "Community",
+      "start": "",
+      "end": "",
+      "current": true,
+      "location": "Lagos, Nigeria",
+      "summary": "Community builder and manager at Tech Explorer.",
+      "bullets": []
+    },
+    {
+      "company": "Monica",
+      "role": "Student Ambassador",
+      "type": "Ambassador Programme",
+      "start": "Dec 2026",
+      "end": "Present",
+      "current": true,
+      "location": "Lagos, Nigeria",
+      "summary": "Selected December 2026. Helping students, freelancers and small business owners understand Monica for converting crypto to Naira, paying bills and using a virtual dollar card.",
+      "bullets": []
     },
     {
       "company": "Movable Games",
@@ -27,30 +62,17 @@
         "Designed and built an interactive React game teaching addition, subtraction, and money/saving through real-world market scenarios.",
         "Shipped the product landing page for Pebble Math."
       ]
-    },
-    {
-      "company": "Lerion Jake Nwauda Digital Innovations",
-      "role": "Frontend Developer Intern",
-      "type": "Internship",
-      "start": "Jan 2026",
-      "end": "Oct 2026",
-      "current": false,
-      "location": "Lagos, Nigeria",
-      "summary": "Developed the frontend interface for the HoHsriERP platform, translating design mockups into pixel-accurate, accessible UI with modern CSS and JavaScript.",
-      "bullets": []
     }
   ],
   "education": [
     {
       "school": "LASUSTECH",
       "schoolFull": "Lagos State University of Science and Technology",
-      "degree": "B.Sc. Computer Science",
+      "degree": "B.Sc. Computer Science, 300 level",
       "period": "Expected June 2028",
       "location": "Ikorodu, Lagos",
-      "summary": "CGPA: 4.25. Relevant coursework in Data Structures & Algorithms, Discrete Mathematics, Computer Systems, and Systems Analysis & Design.",
-      "bullets": [
-        "Member, Google Developer Student Clubs (GDSC)."
-      ]
+      "summary": "Relevant coursework in Data Structures & Algorithms, Discrete Mathematics, Computer Systems, and Systems Analysis & Design.",
+      "bullets": []
     },
     {
       "school": "NIIT",

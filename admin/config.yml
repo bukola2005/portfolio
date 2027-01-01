@@ -34,6 +34,7 @@ collections:
               - { label: "Greeting above your name", name: greeting, widget: string }
               - { label: "Job titles", name: roles, widget: list, hint: "Each one shows joined with &, e.g. Frontend Developer & Mobile Developer" }
               - { label: "Tagline under photo", name: tagline, widget: text }
+              - { label: "Availability (plain text with a small dot; leave empty to hide)", name: availability, widget: string, required: false }
               - { label: Location, name: location, widget: string }
               - { label: "Photo", name: photo, widget: image }
               - { label: "Photo description (for screen readers)", name: photoAlt, widget: string }
@@ -52,6 +53,7 @@ collections:
                   - { label: LinkedIn, name: linkedin, widget: string }
                   - { label: GitHub, name: github, widget: string }
                   - { label: Instagram, name: instagram, widget: string, required: false }
+                  - { label: X (Twitter), name: x, widget: string, required: false }
           - { label: "Scrolling highlights strip", name: highlights, widget: list }
           - label: "My stack (round badges)"
             label_singular: badge
@@ -82,6 +84,13 @@ collections:
                   - { label: "Icon name (from fonts.google.com/icons)", name: icon, widget: string, default: star }
                   - { label: Title, name: title, widget: string }
                   - { label: Text, name: text, widget: string }
+              - label: Ladies in Tech section
+                name: ladiesInTech
+                widget: object
+                required: false
+                fields:
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Text, name: text, widget: text }
           - label: Skills
             label_singular: skill group
             name: skills

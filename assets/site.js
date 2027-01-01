@@ -73,6 +73,8 @@ function footer(p) {
         <div class="flex flex-wrap items-center gap-6 text-sm font-semibold text-ink">
           <a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.linkedin)}"${ext(p.socials.linkedin)}>${SVG.linkedin}<span>LinkedIn</span></a>
           <a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.github)}"${ext(p.socials.github)}>${SVG.github}<span>GitHub</span></a>
+          ${p.socials.instagram ? `<a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.instagram)}"${ext(p.socials.instagram)}>${icon("photo_camera")}<span>Instagram</span></a>` : ""}
+          ${p.socials.x ? `<a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.socials.x)}"${ext(p.socials.x)}><span class="font-black text-[15px] leading-none">𝕏</span><span>X</span></a>` : ""}
           <a class="flex items-center gap-2 hover:text-accent transition-colors" href="mailto:${esc(p.email)}">${icon("mail")}<span>Email</span></a>
           <a class="flex items-center gap-2 hover:text-accent transition-colors" href="${esc(p.cv)}" target="_blank" rel="noopener">${icon("description")}<span>Resume</span></a>
         </div>
@@ -188,7 +190,7 @@ function timeline(items) {
     ${items.map((x, i) => timelineItem(x, i === 0 ? "border-accent" : "border-primary dark:border-line-strong")).join("")}
   </div>`;
 }
-const expItems = (list) => list.map((e) => ({ title: e.company, subtitle: e.role, kind: e.type, when: e.end ? `${e.start} – ${e.end}` : e.start, current: e.current, location: e.location, summary: e.summary, bullets: e.bullets }));
+const expItems = (list) => list.map((e) => ({ title: e.company, subtitle: e.role, kind: e.type, when: [e.start, e.end].filter(Boolean).join(" – "), current: e.current, location: e.location, summary: e.summary, bullets: e.bullets }));
 const eduItems = (list) => list.map((e) => ({ title: e.school, subtitle: e.degree, kind: e.schoolFull, when: e.period, location: e.location, summary: e.summary, bullets: e.bullets }));
 
 function awardCard(a) {
@@ -239,7 +241,8 @@ const render = {
         ${award ? `<div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-card border border-line shadow-sm mb-6 text-xs sm:text-sm font-semibold slide-up-fade delay-1"><span>🏆</span><span class="text-accent font-bold">${esc(award.title)}</span>${award.issuer ? `<span class="text-line-strong">•</span><span class="text-body font-medium">${esc(award.issuer)}</span>` : ""}</div>` : ""}
         <p class="text-2xl sm:text-3xl text-ink font-medium mb-1 slide-up-fade delay-2">${esc(p.greeting)}</p>
         <h1 class="text-5xl sm:text-7xl lg:text-[84px] font-black tracking-tight text-accent leading-none mb-4 slide-up-fade delay-3">${esc(p.name)}<span class="text-ink">.</span></h1>
-        <p class="text-sm sm:text-base font-bold uppercase tracking-widest text-ink mb-8 slide-up-fade delay-3">${esc(roleLine(p.roles))}</p>
+        <p class="text-sm sm:text-base font-bold uppercase tracking-widest text-ink mb-3 slide-up-fade delay-3">${esc(roleLine(p.roles))}</p>
+        ${p.availability ? `<p class="flex items-center gap-2 text-sm text-body mb-8 slide-up-fade delay-3"><span class="relative flex w-2 h-2"><span class="absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-60 animate-ping"></span><span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-500"></span></span>${esc(p.availability)}</p>` : `<div class="mb-8"></div>`}
         <div class="relative my-4 slide-up-fade delay-4">
           <div class="bg-card p-4 pb-6 rounded-md polaroid-shadow border border-line -rotate-2 hover:rotate-0 transition-transform duration-300 w-[280px] sm:w-[340px] md:w-[360px] mx-auto">
             <div class="aspect-[3/4] w-full rounded-sm overflow-hidden bg-soft">
@@ -276,6 +279,12 @@ const render = {
             <div><h3 class="text-lg font-bold text-ink mb-1">${esc(f.title)}</h3><p class="text-body text-sm sm:text-base">${esc(f.text)}</p></div></div>`).join("")}
         </div>
       </div>`, "hero-grid-pattern")}
+    ${a.ladiesInTech && a.ladiesInTech.text ? wrap(`
+      <div class="bg-ribbon rounded-3xl p-8 sm:p-12 text-white">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#ff8ab5] mb-2">The vision</p>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-5">${esc(a.ladiesInTech.heading)}</h2>
+        <p class="text-base sm:text-lg leading-relaxed text-white/85 max-w-3xl">${esc(a.ladiesInTech.text)}</p>
+      </div>`) : ""}
     ${wrap(`${h2Head("Skills", "What I work with")}
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         ${d.skills.map((s) => `<div class="bg-card p-6 rounded-2xl border border-line"><h3 class="text-sm font-bold uppercase tracking-wider text-muted mb-3">${esc(s.group)}</h3>
