@@ -1,11 +1,46 @@
 {
   "awards": [
     {
+      "title": "3rd place, Lagos Hackathon",
+      "issuer": "Lagos Hackathon, with inheritKin",
+      "year": "December 2026",
+      "description": "Placed 3rd with inheritKin, a next of kin inheritance vault, co-built with Samuel John.",
+      "featured": false
+    },
+    {
       "title": "NACOS Female Tech Personality of the Year",
-      "issuer": "NACOS, LASUSTECH",
+      "issuer": "NACOS LASUSTECH",
       "year": "",
-      "description": "Recognised for technical contributions and impact in the university tech community.",
+      "description": "",
       "featured": true
+    },
+    {
+      "title": "Monica Student Ambassador",
+      "issuer": "Monica Student Ambassador Programme",
+      "year": "December 2026",
+      "description": "Selected for the Monica Student Ambassador Programme.",
+      "featured": false
+    },
+    {
+      "title": "3MTT NextGen Fellowship",
+      "issuer": "3MTT",
+      "year": "",
+      "description": "NextGen Fellowship in software development.",
+      "featured": false
+    },
+    {
+      "title": "Host, games and icebreaker sessions",
+      "issuer": "HerTechNexus Launch Day",
+      "year": "December 2026",
+      "description": "Hosted the games and icebreaker sessions at HerTechNexus Launch Day.",
+      "featured": false
+    },
+    {
+      "title": "Member, Matrix charity fellowship",
+      "issuer": "Matrix",
+      "year": "",
+      "description": "",
+      "featured": false
     }
   ]
 }

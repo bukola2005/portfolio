@@ -1,75 +1,66 @@
 {
   "projects": [
     {
-      "title": "Pebble Math",
-      "tag": "React",
-      "description": "An interactive 2D math game teaching children addition, subtraction and money/saving through real-world market scenarios rather than worksheets.",
+      "title": "inheritKin",
+      "tag": "Solana • Hackathon • 3rd place",
+      "description": "A next of kin inheritance vault built at the Lagos Hackathon, 11 December 2026, at Enyata HQ, Mushin, where we placed 3rd. You name your next of kin in advance, and your money releases to your people if you die or stop checking in. Your money, for your people, no fight. I owned the frontend and UX, and co-built it with Samuel John. Runs on Solana devnet with test SOL.",
       "image": "",
-      "live": "https://pebble-math.vercel.app",
-      "repo": "",
-      "featured": true
-    },
-    {
-      "title": "Weave",
-      "tag": "TypeScript",
-      "description": "A Trello/Notion-style collaborative board app (workspace → boards → columns → cards) with an interactive, drag-and-drop frontend.",
-      "image": "",
-      "live": "",
-      "repo": "https://github.com/bukola2005/weave",
+      "live": "https://inheritkin.vercel.app",
+      "repo": "https://github.com/jayo14/kin",
       "featured": true
     },
     {
       "title": "SpeakPay",
       "tag": "Solana • Hackathon",
-      "description": "Voice-controlled payments with enforced per-day and per-payment spending caps. I owned the frontend and led frontend–backend integration.",
-      "image": "",
-      "live": "https://speakpay.vercel.app",
+      "description": "Voice-controlled Solana payments with per-payment and per-day spending caps, built for the Dev3pack hackathon. I owned the frontend and the frontend-to-backend integration, and co-built it with Samuel John. Runs on Solana devnet, so no real funds move.",
+      "image": "img/projects/speakpay.jpg",
+      "live": "https://speakpay.vercel.app/dashboard",
+      "repo": "",
+      "featured": true
+    },
+    {
+      "title": "Pebble Math",
+      "tag": "React • Game",
+      "description": "An interactive 2D math game teaching children addition, subtraction, and money and saving through real-world market scenarios. Built at Movable Games, where I was the sole frontend developer.",
+      "image": "img/projects/pebble-math.jpg",
+      "live": "https://pebble-math.vercel.app",
       "repo": "",
       "featured": true
     },
     {
       "title": "EduCycle",
-      "tag": "Hackathon",
-      "description": "Maps where education resources go unused and where reusable learning kits would help most. I owned the frontend and led frontend–backend integration.",
-      "image": "",
+      "tag": "React • Hackathon",
+      "description": "An education platform built for the 10Alytics Global Hackathon with Oluwatobi Oyelude and Abdulrahman Onigemo. I led the frontend in React.",
+      "image": "img/projects/educycle.jpg",
       "live": "https://edu-cycle-iota.vercel.app",
-      "repo": "",
+      "repo": "https://github.com/bukola2005/EduCycle",
+      "featured": true
+    },
+    {
+      "title": "Weave",
+      "tag": "TypeScript",
+      "description": "A Trello and Notion style collaborative board app with drag and drop.",
+      "image": "img/projects/weave.jpg",
+      "live": "https://weave-virid-three.vercel.app",
+      "repo": "https://github.com/bukola2005/weave",
+      "featured": false
+    },
+    {
+      "title": "Spark Habit",
+      "tag": "React Native • Expo",
+      "description": "A habit tracker built with React Native and Expo.",
+      "image": "",
+      "live": "",
+      "repo": "https://github.com/bukola2005/Spark-Habit",
       "featured": false
     },
     {
       "title": "Lerion Alliance Program",
       "tag": "Vanilla JS / Bootstrap 5",
-      "description": "A B2B partnership platform for businesses applying for premium digital services, with Cloudflare Turnstile protection and a 90+ Lighthouse mobile score.",
+      "description": "A B2B partnership platform built with Vanilla JavaScript and Bootstrap 5, with Cloudflare Turnstile protection and a 90+ Lighthouse mobile score.",
       "image": "img/aillance.jpg",
       "live": "https://aillance-project.vercel.app/",
       "repo": "https://github.com/bukola2005/Aillance-project",
-      "featured": true
-    },
-    {
-      "title": "Myfaysal Digital Wallet",
-      "tag": "FinTech Web App",
-      "description": "A responsive web app simulating a modern digital wallet with a focus on seamless UX and optimized micro-interactions.",
-      "image": "img/myfaysal.jpg",
-      "live": "https://myfasal-landingpage-master-s7jt.vercel.app/",
-      "repo": "https://github.com/bukola2005/myfasal-landingpage-master",
-      "featured": false
-    },
-    {
-      "title": "Boldo Landing Page",
-      "tag": "SCSS & Animations",
-      "description": "A fully responsive, animated landing page refactored for better layout interactivity, performance, and mobile experience.",
-      "image": "img/boldo.png",
-      "live": "https://boldo-project-master.vercel.app/",
-      "repo": "https://github.com/bukola2005/Boldo-Project-master",
-      "featured": false
-    },
-    {
-      "title": "Sign-Up Form",
-      "tag": "HTML & SCSS",
-      "description": "A responsive, mobile-first sign-up form with modern navigation and glassmorphism hover animations.",
-      "image": "img/signup.png",
-      "live": "https://my-form-project-sigma.vercel.app/",
-      "repo": "https://github.com/bukola2005/my-form-project",
       "featured": false
     }
   ]
