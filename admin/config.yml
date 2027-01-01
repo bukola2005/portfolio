@@ -151,7 +151,8 @@ collections:
               - { label: Title, name: title, widget: string }
               - { label: "Tag (e.g. React, Hackathon)", name: tag, widget: string }
               - { label: Description, name: description, widget: text }
-              - { label: Screenshot, name: image, widget: image, required: false }
+              - { label: "Screenshot (laptop)", name: image, widget: image, required: false }
+              - { label: "Screenshot (phone)", name: imageMobile, widget: image, required: false, hint: "Used later for the phone frame." }
               - { label: Live site link, name: live, widget: string, required: false }
               - { label: GitHub link, name: repo, widget: string, required: false }
               - { label: "Show on home page?", name: featured, widget: boolean, default: false }
