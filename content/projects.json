@@ -16,7 +16,7 @@
       "description": "Voice-controlled Solana payments with per-payment and per-day spending caps, built for the Dev3pack hackathon. I owned the frontend and the frontend-to-backend integration, and co-built it with Samuel John. Runs on Solana devnet, so no real funds move.",
       "image": "img/projects/speakpay.jpg",
       "live": "https://speakpay.vercel.app/dashboard",
-      "repo": "",
+      "repo": "https://github.com/jayo14/speakpay",
       "featured": true
     },
     {
